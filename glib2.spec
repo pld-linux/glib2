@@ -22,13 +22,13 @@ Summary(pt_BR.UTF-8):	Conjunto de funções gráficas utilitárias
 Summary(tr.UTF-8):	Yararlı ufak yordamlar kitaplığı
 Summary(zh_CN.UTF-8):	实用工具函数库
 Name:		glib2
-Version:	2.88.4
+Version:	2.90.1
 Release:	1
 Epoch:		1
 License:	LGPL v2+
 Group:		Libraries
-Source0:	https://download.gnome.org/sources/glib/2.88/glib-%{version}.tar.xz
-# Source0-md5:	3120d6787d76b7154379d4c68ce9f55c
+Source0:	https://download.gnome.org/sources/glib/2.90/glib-%{version}.tar.xz
+# Source0-md5:	e8c0f4952e5346bc5e388f77cf25c507
 URL:		https://www.gtk.org/
 BuildRequires:	automake
 BuildRequires:	docbook-dtd412-xml
@@ -36,6 +36,7 @@ BuildRequires:	docbook-dtd45-xml
 BuildRequires:	docbook-style-xsl-nons
 BuildRequires:	docutils >= 0.13.1
 BuildRequires:	elfutils-devel
+BuildRequires:	gcc >= 6:4.7
 BuildRequires:	gettext-tools
 %if %(locale -a | grep -q '^C\.utf8$'; echo $?)
 BuildRequires:	glibc-localedb-all
@@ -261,7 +262,7 @@ Sondy systemtap/dtrace dla GLib 2.
 	-Dnls=enabled \
 	-Dselinux=%{__enabled_disabled selinux} \
 	-Dsysprof=%{__enabled_disabled sysprof} \
-	-Dsystemtap=%{__true_false systemtap} \
+	-Dsystemtap=%{__enabled_disabled systemtap} \
 %ifarch %{ix86}
 	%{?with_systemtap:-Dtapset_install_dir=%{_datadir}/systemtap/tapset/i386}
 %endif
@@ -319,17 +320,17 @@ umask 022
 %attr(755,root,root) %{_bindir}/glib-compile-schemas
 %attr(755,root,root) %{_bindir}/gsettings
 %attr(755,root,root) %{_libexecdir}/gio-launch-desktop
-%attr(755,root,root) %{_libdir}/libgio-2.0.so.*.*.*
+%{_libdir}/libgio-2.0.so.*.*.*
 %ghost %{_libdir}/libgio-2.0.so.0
-%attr(755,root,root) %{_libdir}/libgirepository-2.0.so.*.*.*
+%{_libdir}/libgirepository-2.0.so.*.*.*
 %ghost %{_libdir}/libgirepository-2.0.so.0
-%attr(755,root,root) %{_libdir}/libglib-2.0.so.*.*.*
+%{_libdir}/libglib-2.0.so.*.*.*
 %ghost %{_libdir}/libglib-2.0.so.0
-%attr(755,root,root) %{_libdir}/libgmodule-2.0.so.*.*.*
+%{_libdir}/libgmodule-2.0.so.*.*.*
 %ghost %{_libdir}/libgmodule-2.0.so.0
-%attr(755,root,root) %{_libdir}/libgobject-2.0.so.*.*.*
+%{_libdir}/libgobject-2.0.so.*.*.*
 %ghost %{_libdir}/libgobject-2.0.so.0
-%attr(755,root,root) %{_libdir}/libgthread-2.0.so.*.*.*
+%{_libdir}/libgthread-2.0.so.*.*.*
 %ghost %{_libdir}/libgthread-2.0.so.0
 %dir %{_libdir}/gio
 %dir %{_libdir}/gio/modules
