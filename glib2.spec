@@ -72,11 +72,11 @@ BuildRequires:	zlib-devel
 %if %{with apidocs}
 BuildRequires:	gi-docgen >= 2026.1
 %endif
-Requires:	iconv
-Requires:	libmount >= 2.28
-%{?with_selinux:Requires:	libselinux >= 2.2}
-Requires:	pcre2-8 >= 10.32
-Suggests:	gvfs
+Requires:	iconv%{?_isa}
+Requires:	libmount%{?_isa} >= 2.28
+%{?with_selinux:Requires:	libselinux%{?_isa} >= 2.2}
+Requires:	pcre2-8%{?_isa} >= 10.32
+Suggests:	gvfs%{?_isa}
 Provides:	glib2-libs
 Obsoletes:	glib2-libs < 1:2.12.11-3
 %{?with_introspection:Conflicts:	gobject-introspection < 1.80}
@@ -144,8 +144,8 @@ Requires:	pcre2-8-devel%{?_isa} >= 10.32
 Requires:	python3-modules >= 1:3.7
 Requires:	python3-packaging
 # gio only
-%{?with_selinux:Requires:	libselinux-devel >= 2.2}
-Requires:	zlib-devel
+%{?with_selinux:Requires:	libselinux-devel%{?_isa} >= 2.2}
+Requires:	zlib-devel%{?_isa}
 %{?with_introspection:Conflicts:	gobject-introspection-devel < 1.80}
 
 %description devel
